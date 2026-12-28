@@ -38,11 +38,18 @@ test('landscape window split 1:3, and scrolling turns one page at a time', async
   assert.ok(now.top > 0);
 
   await a.reader.mouse.wheel(0, 5000);
+  await until(async () => { const { top, bottom } = await place(); return top >= bottom - 1; }, 'the bottom of the page');
   await sleep(300);
   assert.equal((await place()).page, '1', 'reaching the bottom does not turn the page');
-  // One long flick, as a trackpad sends it.
-  for (let i = 0; i < 12; i++) await a.reader.mouse.wheel(0, 200);
-  await shown(2);
+  // One long flick, as a trackpad sends it. Sent from inside the page, so a slow
+  // test machine cannot stretch it into several separate scrolls.
+  await a.reader.evaluate(async () => {
+    for (let i = 0; i < 12; i++) {
+      document.getElementById('sheet').dispatchEvent(new WheelEvent('wheel', { deltaY: 200, bubbles: true, cancelable: true }));
+      await new Promise((resolve) => setTimeout(resolve, 15));
+    }
+  });
+  await shown(2).catch(async (error) => { throw new Error(`${error.message}, but got ${JSON.stringify(await place())}`); });
   await sleep(300);
   now = await place();
   assert.equal(now.page, '2', 'one flick turns one page only');
