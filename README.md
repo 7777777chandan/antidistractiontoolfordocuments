@@ -28,6 +28,9 @@ npm run dist
 3. Choose a feed, press **Sign in**, sign in on the site's own page, then press **Done**.
 4. Press **Start reading**.
 
+The PDF shows one page at a time. Scroll past the end of a page to turn it, or use the previous
+and next buttons or the arrow keys.
+
 ## The rules
 
 - A page counts after 5 seconds on screen, once per session.

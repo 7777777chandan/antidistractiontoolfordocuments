@@ -2,7 +2,7 @@ const path = require('node:path');
 const { BrowserWindow, WebContentsView } = require('electron');
 const { FEED_WEB_PREFERENCES } = require('./feed');
 
-const PANEL_WIDTH = 440; // same as --panel in ui/style.css
+const PANEL_SHARE = 1 / 4; // video 1 part, PDF 3 parts. Same as the grid in ui/style.css
 const SIGN_IN_BAR = 64; // same as .signin in ui/style.css
 const ui = (file) => path.join(__dirname, 'ui', file);
 
@@ -21,9 +21,9 @@ function createViews() {
     nodeIntegration: false,
   };
   const window = new BrowserWindow({
-    width: 1280,
-    height: 840,
-    minWidth: 960,
+    width: 1440,
+    height: 860,
+    minWidth: 1120,
     minHeight: 640,
     title: 'Read to Scroll',
     backgroundColor: '#DDE5E0',
@@ -38,10 +38,11 @@ function createViews() {
   let signingIn = false;
   const layout = () => {
     const [width, height] = window.getContentSize();
-    const x = width - PANEL_WIDTH;
+    const panel = Math.round(width * PANEL_SHARE);
+    const x = width - panel;
     const top = signingIn ? SIGN_IN_BAR : 0;
-    feed.setBounds({ x, y: top, width: PANEL_WIDTH, height: height - top });
-    shield.setBounds({ x, y: 0, width: PANEL_WIDTH, height });
+    feed.setBounds({ x, y: top, width: panel, height: height - top });
+    shield.setBounds({ x, y: 0, width: panel, height });
   };
   window.on('resize', layout);
 

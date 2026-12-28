@@ -6,7 +6,10 @@ videos they must read `n` pages while an `m`-minute timer runs. The app, not
 the user, advances the feed.
 
 ## Goals
-- One window: PDF on the left, Instagram Reels or YouTube Shorts on the right.
+- One landscape window split 1:3. The video (Instagram Reels or YouTube Shorts) takes one part
+  on the right, the PDF three parts on the left.
+- The PDF shows a single page at a time, turned by scrolling past its edge or with the
+  previous and next buttons.
 - User inputs: PDF, feed, `n` pages, `m` minutes.
 - User signs in on the site's own page, once. The app never reads or stores the password.
 - The user cannot scroll, click or use the keyboard on the feed during a session.

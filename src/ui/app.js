@@ -80,7 +80,7 @@ async function render() {
   }
 }
 
-function goTo(target) {
+function goTo(target, { atEnd = false } = {}) {
   if (!doc) return;
   const next = Math.min(Math.max(1, target), doc.numPages);
   if (!Number.isInteger(next) || next === page) {
@@ -88,9 +88,11 @@ function goTo(target) {
     return;
   }
   page = next;
-  $('sheet').scrollTop = 0;
   api.showPage(page);
-  render();
+  $('sheet').scrollTop = 0;
+  render().then(() => {
+    if (atEnd && page === next) $('sheet').scrollTop = $('sheet').scrollHeight;
+  });
 }
 
 const setZoom = (value) => {
@@ -110,6 +112,36 @@ addEventListener('keydown', (event) => {
   else return;
   event.preventDefault();
 });
+// Scrolling moves within the page. At its edge, a new scroll (or a firm push) turns exactly one
+// page, then waits for a pause, so one trackpad flick cannot run through several pages.
+const PAUSE_MS = 200;
+const PUSH_PX = 400;
+let lastWheel = 0;
+let pushed = 0;
+let turned = false;
+$('sheet').addEventListener('wheel', (event) => {
+  if (event.ctrlKey || !doc) return;
+  const fresh = event.timeStamp - lastWheel > PAUSE_MS;
+  lastWheel = event.timeStamp;
+  if (fresh) {
+    pushed = 0;
+    turned = false;
+  }
+  if (turned) return event.preventDefault();
+  const sheet = $('sheet');
+  const down = event.deltaY > 0;
+  const atEdge = down ? sheet.scrollTop + sheet.clientHeight >= sheet.scrollHeight - 1 : sheet.scrollTop <= 0;
+  if (!atEdge || event.deltaY === 0) {
+    pushed = 0;
+    return;
+  }
+  pushed += Math.abs(event.deltaY);
+  if (!fresh && pushed < PUSH_PX) return;
+  turned = true;
+  event.preventDefault();
+  goTo(page + (down ? 1 : -1), { atEnd: !down });
+}, { passive: false });
+
 let resizing;
 new ResizeObserver(() => {
   clearTimeout(resizing);
