@@ -29,7 +29,10 @@
     ],
     "publish": null,
     "win": {
-      "target": "nsis"
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "mac": {
       "target": "dmg",
@@ -38,6 +41,16 @@
     "linux": {
       "target": "AppImage",
       "category": "Education"
+    },
+    "nsis": {
+      "artifactName": "ReadToScroll-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ReadToScroll-Portable-${version}.${ext}"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7777777chandan/antidistractiontoolfordocuments.git"
   }
 }
