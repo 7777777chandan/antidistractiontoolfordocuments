@@ -10,19 +10,19 @@ earned the next video, and only the app can scroll it.
 
 ![A PDF on the left. On the right, a timer and 3 of 5 pages read.](docs/images/reading.png)
 
-## Install on Windows
+## Get it for Windows
 
 1. Open [Releases](../../releases) and choose the newest version.
-2. Under **Assets**, download one of these:
-   - `ReadToScroll-Setup-….exe` installs the app and adds it to the Start menu.
-   - `ReadToScroll-Portable-….exe` runs without installing anything.
-3. Open the file.
+2. Under **Assets**, download `ReadToScroll.exe`.
+3. Double-click it. That one file is the whole app, so there's nothing to install. It unpacks
+   itself each time, so the window can take a few seconds to appear.
 
 The app isn't code-signed, so Windows may show **Windows protected your PC**. If you downloaded it
 from this repository, choose **More info**, then **Run anyway**. On PCs where Smart App Control is
 on, Windows can block unsigned apps and offers no such button.
 
-To remove the app, use **Settings > Apps > Installed apps**.
+To remove the app, delete the file. Your settings and sign-in stay in `%APPDATA%\Read to Scroll`,
+so delete that folder too if you want them gone.
 
 ## Use it
 
@@ -103,7 +103,7 @@ npm start
 | `npm run dist` | Builds an app for your computer into `dist/` |
 
 To publish a new version, change `version` in `package.json` and push a tag such as `v0.2.0`. GitHub
-then tests the app on Windows, builds both `.exe` files and adds them to Releases.
+then tests the app on Windows, builds `ReadToScroll.exe` and adds it to Releases.
 
 ### Where things are
 

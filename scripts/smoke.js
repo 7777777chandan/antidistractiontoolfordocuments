@@ -22,7 +22,7 @@ app.on('error', (error) => finish(1, `Could not start: ${error.message}`));
 app.on('exit', (code) => finish(1, `The app closed by itself (code ${code})`));
 
 (async () => {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 120; i++) {
     await new Promise((resolve) => setTimeout(resolve, 500));
     try {
       const pages = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
@@ -32,5 +32,5 @@ app.on('exit', (code) => finish(1, `The app closed by itself (code ${code})`));
       // Not listening yet.
     }
   }
-  finish(1, 'The window did not open within 30 seconds.');
+  finish(1, 'The window did not open within a minute.');
 })();

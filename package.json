@@ -30,10 +30,7 @@
     ],
     "publish": null,
     "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ]
+      "target": "portable"
     },
     "mac": {
       "target": "dmg",
@@ -43,11 +40,8 @@
       "target": "AppImage",
       "category": "Education"
     },
-    "nsis": {
-      "artifactName": "ReadToScroll-Setup-${version}.${ext}"
-    },
     "portable": {
-      "artifactName": "ReadToScroll-Portable-${version}.${ext}"
+      "artifactName": "ReadToScroll.${ext}"
     }
   },
   "repository": {

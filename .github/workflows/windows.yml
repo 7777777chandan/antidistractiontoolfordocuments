@@ -23,7 +23,7 @@ jobs:
       - run: npm test
       - run: npm run test:e2e
       - run: npm run dist
-      - run: node scripts/smoke.js "dist/win-unpacked/Read to Scroll.exe"
+      - run: node scripts/smoke.js dist/ReadToScroll.exe
       - uses: actions/upload-artifact@v4
         with:
           name: windows
