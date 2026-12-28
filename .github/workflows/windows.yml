@@ -42,7 +42,11 @@ jobs:
         with:
           name: windows
           path: dist
-      - run: gh release create "$TAG" dist/*.exe --title "Read to Scroll $TAG" --notes-file docs/release-notes.md --prerelease
+      # The release may already exist, if it was started on the GitHub website.
+      - run: |
+          gh release view "$TAG" > /dev/null 2>&1 ||
+            gh release create "$TAG" --title "Read to Scroll $TAG" --notes-file docs/release-notes.md --prerelease
+          gh release upload "$TAG" dist/ReadToScroll.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
