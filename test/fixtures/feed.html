@@ -1,0 +1,53 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Stand-in feed</title>
+<style>
+  body { margin: 0; background: #000; }
+  #feed { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+  .item { height: 100vh; scroll-snap-align: start; position: relative; }
+  video { width: 100%; height: 100%; object-fit: cover; }
+  p { position: absolute; left: 12px; bottom: 8px; color: #fff; font: 20px sans-serif; }
+</style>
+<div id="feed"></div>
+<script>
+  // ?count=0      no videos (signed out)
+  // ?mode=keys    like Shorts: arrow keys work and one player is reused
+  // ?mode=scroll  like Reels: many players, only scrolling works
+  const params = new URLSearchParams(location.search);
+  const count = Number(params.get('count') ?? 6);
+  const src = (i) => `/clip.webm?v=${i}`;
+  window.sound = false;
+  window.clicks = 0;
+  document.addEventListener('click', () => window.clicks++);
+  const feed = document.getElementById('feed');
+  const item = (i) => {
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `<video loop muted playsinline src="${src(i)}"></video><p>Video ${i}</p>`;
+    feed.append(div);
+    return div.firstChild;
+  };
+  if (params.get('mode') === 'keys') {
+    window.current = 0;
+    const video = item(0);
+    video.play();
+    addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown') return;
+      window.current++;
+      history.replaceState(null, '', `/shorts/${window.current}`);
+      video.src = src(window.current);
+      video.nextSibling.textContent = `Video ${window.current}`;
+      video.play();
+    });
+  } else {
+    const all = Array.from({ length: count }, (_, i) => item(i));
+    window.current = 0;
+    const seen = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) { window.current = all.indexOf(target); target.play(); } else target.pause();
+      }
+    }, { threshold: 0.6 });
+    all.forEach((video) => seen.observe(video));
+  }
+  window.isPlaying = () => [...document.querySelectorAll('video')].filter((v) => !v.paused).length;
+</script>
