@@ -34,6 +34,11 @@ function build() {
   fs.mkdirSync(path.join(out, 'shared'), { recursive: true });
   for (const [name, text] of Object.entries(sharedFiles())) fs.writeFileSync(path.join(out, 'shared', name), text);
   fs.copyFileSync(path.join(root, 'src/ui', FONT), path.join(out, 'shared/font.woff2'));
+  // The font's licence has to travel with it.
+  fs.copyFileSync(
+    path.join(root, 'node_modules/@fontsource-variable/atkinson-hyperlegible-next/LICENSE'),
+    path.join(out, 'shared/font-LICENSE.txt'),
+  );
   fs.copyFileSync(path.join(root, 'build/icon-128.png'), path.join(out, 'icon.png'));
   for (const item of ['LICENSE', 'build/pdf.min.mjs', 'build/pdf.worker.min.mjs', 'cmaps', 'standard_fonts', 'wasm', 'iccs']) {
     fs.cpSync(path.join(root, 'node_modules/pdfjs-dist', item), path.join(out, 'pdfjs', item), { recursive: true });
