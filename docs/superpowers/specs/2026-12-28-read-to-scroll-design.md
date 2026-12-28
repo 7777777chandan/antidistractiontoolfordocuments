@@ -16,17 +16,20 @@ the user, advances the feed.
 - Not tamper-proof: ending the session or quitting the app is always possible.
 
 ## Session rules
-1. Start begins with **reading**: feed covered, muted and paused; timer at `m`; pages at 0.
-2. A page counts once it has been on screen for 5 seconds. Each page counts once per round.
-   Time does not count while the window is hidden or minimised.
+0. Pressing Start first checks that the feed shows a video (20 seconds at most). If not,
+   it stays on the setup screen and says to sign in, so no reading time is wasted.
+1. The session begins with **reading**: feed covered, muted and paused; timer at `m`; pages at 0.
+2. A page counts once it has been on screen for 5 seconds. Each page counts once per
+   session, so staying on one page does not earn a second video.
+   Neither page time nor the timer runs while the window is hidden or minimised.
 3. When the timer reaches zero:
    - `n` pages read: the next video starts by itself.
    - fewer than `n`: the app **asks** "Start the video or keep reading?" (user's decision).
      - Start video: it plays now.
      - Keep reading: it plays by itself as soon as the remaining pages are read.
 4. Finishing the pages early does not shorten the timer.
-5. If the PDF has fewer unread pages left than `n`, the round needs only what is left
-   (at least one page), so the last round can always be finished.
+5. If fewer than `n` unread pages remain from the current page to the end, the round needs
+   only those. If none remain, the PDF starts over: every page counts again.
 6. **Video**: feed uncovered, the next video plays once. When it ends, loops, or
    reaches 90 seconds, the feed is covered and a new round starts.
 7. If a video cannot be found or played within 20 seconds, say so and return to reading.
