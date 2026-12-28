@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const http = require('node:http');
+const https = require('node:https');
 const os = require('node:os');
 const path = require('node:path');
 const { _electron } = require('playwright-core');
@@ -7,8 +8,8 @@ const { _electron } = require('playwright-core');
 const fixture = (name) => path.join(__dirname, 'fixtures', name);
 
 /** A local stand-in for the video sites. */
-async function serveFeed() {
-  const server = http.createServer((req, res) => {
+async function serveFeed({ tls, html = () => fs.readFileSync(fixture('feed.html')) } = {}) {
+  const answer = (req, res) => {
     if (req.url.startsWith('/clip.webm')) {
       const clip = fs.readFileSync(fixture('clip.webm'));
       const range = /bytes=(\d+)-(\d*)/.exec(req.headers.range ?? '');
@@ -23,11 +24,20 @@ async function serveFeed() {
       res.end(clip.subarray(start, end + 1));
     } else {
       res.writeHead(200, { 'content-type': 'text/html' });
-      res.end(fs.readFileSync(fixture('feed.html')));
+      res.end(html());
     }
-  });
+  };
+  const server = tls ? https.createServer(tls, answer) : http.createServer(answer);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  return { url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() };
+  const { port } = server.address();
+  return {
+    port,
+    url: `http://127.0.0.1:${port}`,
+    close() {
+      server.close();
+      server.closeAllConnections();
+    },
+  };
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

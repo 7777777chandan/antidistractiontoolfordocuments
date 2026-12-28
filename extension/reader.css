@@ -1,0 +1,3 @@
+/* During a session this window is only the PDF. The feed window sits beside it. */
+body:not([data-stage='setup']) { grid-template-columns: minmax(0, 1fr); }
+body:not([data-stage='setup']) .panel { display: none; }

@@ -1,7 +1,11 @@
-// Preload for the feed page. Lives in the isolated world, so the site cannot see or call it.
+// Runs beside the feed page, in an isolated world the site cannot see or call: as a preload in
+// the desktop app, as a content script in the Chrome extension.
 // It only finds, pauses, plays and watches <video> elements. It reads nothing else.
 
-let held = true; // every page starts silent
+// The desktop app's page is always the feed, so it starts silent. In Chrome this also loads on
+// ordinary visits to the sites, which must be left alone until hold() is called.
+let held = !globalThis.chrome?.runtime?.id;
+let soundBlocked = false; // Chrome refuses sound until the page has been clicked
 let watched = null;
 
 const videos = () => [...document.querySelectorAll('video')];
@@ -58,6 +62,7 @@ function watch() {
 globalThis.feedAgent = {
   hold() {
     held = true;
+    soundBlocked = false;
     watched = null;
     videos().forEach((video) => video.pause());
   },
@@ -67,10 +72,27 @@ globalThis.feedAgent = {
     if (!video) return;
     held = false;
     // The user cannot reach the site's own sound button.
-    video.muted = false;
-    video.play().catch(() => {});
+    video.muted = soundBlocked;
+    video.play().catch((error) => {
+      if (error.name === 'NotAllowedError') soundBlocked = true;
+    });
     if (!watched) {
       watched = { video, src: video.currentSrc, lastTime: video.currentTime, since: performance.now(), finished: null };
+    }
+  },
+
+  /** The site's own next button, where there is one. */
+  clickNext() {
+    const button = document.querySelector('#navigation-button-down button:not([disabled])');
+    button?.click();
+    return Boolean(button);
+  },
+
+  pressDown() {
+    for (const type of ['keydown', 'keyup']) {
+      (document.activeElement ?? document.body).dispatchEvent(
+        new KeyboardEvent(type, { key: 'ArrowDown', code: 'ArrowDown', keyCode: 40, bubbles: true, cancelable: true }),
+      );
     }
   },
 

@@ -13,6 +13,7 @@
   // ?count=0      no videos (signed out)
   // ?mode=keys    like Shorts: arrow keys work and one player is reused
   // ?mode=scroll  like Reels: many players, only scrolling works
+  // ?mode=button  a next button moves one reused player
   const params = new URLSearchParams(location.search);
   const count = Number(params.get('count') ?? 6);
   const src = (i) => `/clip.webm?v=${i}`;
@@ -27,18 +28,26 @@
     feed.append(div);
     return div.firstChild;
   };
-  if (params.get('mode') === 'keys') {
+  if (['keys', 'button'].includes(params.get('mode'))) {
     window.current = 0;
     const video = item(0);
     video.play();
-    addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowDown') return;
+    const next = () => {
       window.current++;
       history.replaceState(null, '', `/shorts/${window.current}`);
       video.src = src(window.current);
       video.nextSibling.textContent = `Video ${window.current}`;
       video.play();
-    });
+    };
+    if (params.get('mode') === 'keys') {
+      addEventListener('keydown', (event) => event.key === 'ArrowDown' && next());
+    } else {
+      const holder = document.createElement('div');
+      holder.id = 'navigation-button-down';
+      holder.innerHTML = '<button style="position:absolute;right:8px;top:50%">Next</button>';
+      holder.firstChild.onclick = next;
+      document.body.append(holder);
+    }
   } else {
     const all = Array.from({ length: count }, (_, i) => item(i));
     window.current = 0;

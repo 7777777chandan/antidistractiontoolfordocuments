@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Read to Scroll",
+  "version": "0.1.0",
+  "description": "Read your PDF first, then get one YouTube Short or Instagram Reel.",
+  "minimum_chrome_version": "120",
+  "icons": { "128": "icon.png" },
+  "action": { "default_title": "Open Read to Scroll" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.youtube.com/*", "https://www.instagram.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://www.instagram.com/*"],
+      "js": ["shared/feed-agent.js", "shared/player.js", "shared/cover-view.js", "feed-page.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["shared/cover.css", "shared/font.woff2"],
+      "matches": ["https://www.youtube.com/*", "https://www.instagram.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'"
+  }
+}

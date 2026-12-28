@@ -4,19 +4,6 @@
   font-weight: 200 800;
 }
 
-:root {
-  --desk: #dde5e0;
-  --blotter: #1f4a3d;
-  --blotter-deep: #163a2f;
-  --paper: #ffffff;
-  --ink: #14251f;
-  --marker: #ffe04a;
-  --pale: #cfe0d7;
-}
-
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
 body {
   margin: 0;
   height: 100vh;
@@ -29,22 +16,6 @@ body {
   font: 16px/1.5 Atkinson, system-ui, sans-serif;
 }
 
-button, input { font: inherit; color: inherit; }
-button {
-  padding: 8px 14px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  background: transparent;
-  cursor: pointer;
-}
-button:hover:not(:disabled) { text-decoration: underline; }
-button:disabled { opacity: .35; cursor: default; }
-button.primary {
-  border-color: var(--marker);
-  background: var(--marker);
-  color: var(--ink);
-  font-weight: 650;
-}
 :focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
 .reader :focus-visible { outline-color: var(--blotter); }
 
@@ -96,41 +67,3 @@ form p.error { margin: 0 0 16px; padding: 10px 12px; background: var(--paper); c
 
 /* Right side: the cover over the feed */
 body.shield { display: block; background: transparent; user-select: none; }
-.cover {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 24px;
-  background: var(--blotter);
-  color: var(--paper);
-}
-.cover h1 { font-size: 24px; margin: 0 0 4px; }
-.cover p { margin: 0; }
-#detail { min-height: 3em; color: var(--pale); }
-.cover p.notice { margin-bottom: 24px; padding: 10px 12px; background: var(--paper); color: var(--ink); border-radius: 4px; }
-.clock { font-size: min(88px, 25vw); line-height: 1.1; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.slip {
-  width: 176px;
-  min-height: 120px;
-  max-height: 46vh;
-  margin-bottom: 28px;
-  padding: 20px 18px;
-  display: grid;
-  gap: 5px;
-  background: var(--paper);
-  box-shadow: 6px 6px 0 var(--blotter-deep);
-}
-.slip i {
-  height: 14px;
-  background:
-    linear-gradient(var(--ink), var(--ink)) left center / 100% 2px no-repeat,
-    linear-gradient(var(--marker), var(--marker)) left / 0 100% no-repeat;
-  transition: background-size .6s ease-out;
-}
-.slip i:nth-child(3n) { width: 82%; }
-.slip i:last-child { width: 58%; }
-.slip i.read { background-size: 100% 2px, 100% 100%; }
-.answers { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) { .slip i { transition: none; } }

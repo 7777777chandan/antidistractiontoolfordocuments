@@ -4,21 +4,11 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'">
   <title>Feed cover</title>
+  <link rel="stylesheet" href="cover.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="shield">
-  <section class="cover" id="cover">
-    <p class="notice" id="notice" role="status" hidden></p>
-    <div class="slip" id="slip" aria-hidden="true"></div>
-    <p class="clock" id="clock" role="timer"></p>
-    <h1 id="title"></h1>
-    <p id="detail"></p>
-    <div class="answers" id="answers" hidden>
-      <button class="primary" id="keep">Keep reading</button>
-      <button id="play">Start video</button>
-    </div>
-    <button id="cancel" hidden>Cancel</button>
-  </section>
+  <script src="cover-view.js"></script>
   <script src="shield.js"></script>
 </body>
 </html>

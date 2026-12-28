@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { validate, loadSettings, saveSettings, DEFAULTS } = require('../src/settings');
+const { loadSettings, saveSettings, DEFAULTS } = require('../src/settings');
+const { validate } = require('../src/validate');
 
 const good = { pages: 5, minutes: 10, feed: 'youtube' };
 

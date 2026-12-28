@@ -1,0 +1,71 @@
+/* Colours, buttons and the cover over the feed. The Chrome extension also puts this file on the
+   video site's page, inside a shadow root, so it must not rely on style.css. */
+:root, :host {
+  --desk: #dde5e0;
+  --blotter: #1f4a3d;
+  --blotter-deep: #163a2f;
+  --paper: #ffffff;
+  --ink: #14251f;
+  --marker: #ffe04a;
+  --pale: #cfe0d7;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+button, input { font: inherit; color: inherit; }
+button {
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { text-decoration: underline; }
+button:disabled { opacity: .35; cursor: default; }
+button.primary {
+  border-color: var(--marker);
+  background: var(--marker);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.cover {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+  background: var(--blotter);
+  color: var(--paper);
+  font: 16px/1.5 Atkinson, system-ui, sans-serif;
+}
+.cover h1 { font-size: 24px; line-height: 1.15; font-weight: 700; margin: 0 0 4px; text-wrap: balance; }
+.cover p { margin: 0; }
+#detail { min-height: 3em; color: var(--pale); }
+.cover p.notice { margin-bottom: 24px; padding: 10px 12px; background: var(--paper); color: var(--ink); border-radius: 4px; }
+.clock { font-size: min(88px, 25vw); line-height: 1.1; font-weight: 300; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.slip {
+  width: 176px;
+  min-height: 120px;
+  max-height: 46vh;
+  margin-bottom: 28px;
+  padding: 20px 18px;
+  display: grid;
+  gap: 5px;
+  background: var(--paper);
+  box-shadow: 6px 6px 0 var(--blotter-deep);
+}
+.slip i {
+  height: 14px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) left center / 100% 2px no-repeat,
+    linear-gradient(var(--marker), var(--marker)) left / 0 100% no-repeat;
+  transition: background-size .6s ease-out;
+}
+.slip i:nth-child(3n) { width: 82%; }
+.slip i:last-child { width: 58%; }
+.slip i.read { background-size: 100% 2px, 100% 100%; }
+.answers { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { .slip i { transition: none; } }

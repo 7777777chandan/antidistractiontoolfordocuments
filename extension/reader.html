@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Read to Scroll</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="shared/cover.css">
+  <link rel="stylesheet" href="shared/style.css">
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <main class="reader">
+    <header class="toolbar">
+      <strong id="pdf-name">No PDF open</strong>
+      <div class="tools" id="tools" hidden>
+        <button id="prev" aria-label="Previous page">‹</button>
+        <label>Page <input id="page" inputmode="numeric" autocomplete="off"> of <span id="total"></span></label>
+        <button id="next" aria-label="Next page">›</button>
+        <button id="smaller" aria-label="Zoom out">−</button>
+        <button id="bigger" aria-label="Zoom in">+</button>
+      </div>
+      <button id="end" hidden>End session</button>
+    </header>
+    <div class="sheet" id="sheet" tabindex="0" aria-label="PDF page">
+      <canvas id="canvas" hidden></canvas>
+      <div class="empty" id="empty">
+        <p>Your PDF opens here.</p>
+        <button class="primary" id="choose-empty">Choose a PDF</button>
+      </div>
+    </div>
+  </main>
+
+  <aside class="panel">
+    <form id="setup" novalidate>
+      <h1>Read first, then one video.</h1>
+      <p>The feed opens in its own window and stays covered while you read. The app picks when to scroll, and you can't.</p>
+
+      <p class="row file"><span id="chosen">No PDF chosen</span> <button type="button" id="choose">Choose a PDF</button></p>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+
+      <p class="sentence">
+        Between videos, read
+        <span class="field"><input id="pages" type="number" min="1" max="500" step="1" aria-label="Pages between videos"> pages</span>
+        in
+        <span class="field"><input id="minutes" type="number" min="1" max="180" step="1" aria-label="Minutes between videos"> minutes.</span>
+      </p>
+
+      <fieldset id="feeds"><legend>Video feed</legend></fieldset>
+      <p class="hint">Uses the account you're signed in to in Chrome. Automatic scrolling may go against the site's rules, so a separate Chrome profile with a spare account is safer.</p>
+
+      <p class="error" id="error" role="alert"></p>
+      <button class="primary" id="start">Start reading</button>
+    </form>
+  </aside>
+  <script type="module" src="reader.js"></script>
+</body>
+</html>

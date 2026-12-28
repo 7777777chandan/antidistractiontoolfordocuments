@@ -1,17 +1,7 @@
 const fs = require('node:fs');
-const { FEEDS } = require('./feeds');
+const { validate } = require('./validate');
 
 const DEFAULTS = { pages: 5, minutes: 10, feed: 'youtube', lastPdf: null, positions: {} };
-
-const wholeBetween = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
-const isFeed = (feed) => typeof feed === 'string' && Object.hasOwn(FEEDS, feed);
-
-function validate({ pages, minutes, feed }) {
-  if (!wholeBetween(pages, 1, 500)) return { ok: false, error: 'Pages must be a whole number from 1 to 500.' };
-  if (!wholeBetween(minutes, 1, 180)) return { ok: false, error: 'Minutes must be a whole number from 1 to 180.' };
-  if (!isFeed(feed)) return { ok: false, error: 'Choose a video feed.' };
-  return { ok: true };
-}
 
 function loadSettings(file) {
   let saved;
@@ -36,4 +26,4 @@ function saveSettings(file, settings) {
   fs.renameSync(`${file}.tmp`, file);
 }
 
-module.exports = { DEFAULTS, validate, loadSettings, saveSettings };
+module.exports = { DEFAULTS, loadSettings, saveSettings };

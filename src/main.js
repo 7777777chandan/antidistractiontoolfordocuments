@@ -5,7 +5,8 @@ const { createViews } = require('./views');
 const { Feed } = require('./feed');
 const { FEEDS } = require('./feeds');
 const { Session } = require('./session');
-const { loadSettings, saveSettings, validate } = require('./settings');
+const { loadSettings, saveSettings } = require('./settings');
+const { validate } = require('./validate');
 
 // Tests shorten the clock and point at a local page. Ignored in the installed app.
 const test = app.isPackaged ? {} : JSON.parse(process.env.READ_TO_SCROLL_TEST ?? '{}');
