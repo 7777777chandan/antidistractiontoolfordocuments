@@ -22,6 +22,8 @@ test('every file the manifest and pages name is in the folder', () => {
     ...manifest.web_accessible_resources.flatMap(({ resources }) => resources),
     ...[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(([, file]) => file),
     'pdfjs/build/pdf.worker.min.mjs',
+    'pdfjs/LICENSE',
+    'shared/font-LICENSE.txt',
   ];
   for (const file of named) assert.ok(fs.existsSync(path.join(folder, file)), file);
 });
