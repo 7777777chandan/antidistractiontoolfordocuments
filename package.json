@@ -1,0 +1,56 @@
+{
+  "name": "read-to-scroll",
+  "productName": "Read to Scroll",
+  "version": "0.1.0",
+  "description": "Read PDF pages to earn the next short video.",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node --test --test-concurrency=3 --test-timeout=60000 test/*.e2e.js",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.63.0"
+  },
+  "author": "Read to Scroll",
+  "build": {
+    "appId": "app.readtoscroll.desktop",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "publish": null,
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Education"
+    },
+    "nsis": {
+      "artifactName": "ReadToScroll-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ReadToScroll-Portable-${version}.${ext}"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7777777chandan/antidistractiontoolfordocuments.git"
+  }
+}

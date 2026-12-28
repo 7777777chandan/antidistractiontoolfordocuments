@@ -1,1 +1,119 @@
-# antidistractiontoolfordocuments
+<img src="build/icon.png" width="96" alt="">
+
+# Read to Scroll
+
+Read your PDF first, then get one short video.
+
+Read to Scroll is a desktop app that puts your PDF next to YouTube Shorts or Instagram Reels. You
+choose how many pages to read and how long the timer runs. The feed stays covered until you've
+earned the next video, and only the app can scroll it.
+
+![A PDF on the left. On the right, a timer and 3 of 5 pages read.](docs/images/reading.png)
+
+## Install on Windows
+
+1. Open [Releases](../../releases) and choose the newest version.
+2. Under **Assets**, download one of these:
+   - `ReadToScroll-Setup-….exe` installs the app and adds it to the Start menu.
+   - `ReadToScroll-Portable-….exe` runs without installing anything.
+3. Open the file.
+
+The app isn't code-signed, so Windows may show **Windows protected your PC**. If you downloaded it
+from this repository, choose **More info**, then **Run anyway**. On PCs where Smart App Control is
+on, Windows can block unsigned apps and offers no such button.
+
+To remove the app, use **Settings > Apps > Installed apps**.
+
+## Use it
+
+1. Choose a PDF.
+2. Set the number of pages and minutes between videos.
+3. Pick YouTube Shorts or Instagram Reels. Press **Sign in**, sign in on the site's own page, then
+   press **Done**. Instagram needs this. Shorts can work without it.
+4. Press **Start reading**.
+
+![The setup screen](docs/images/setup.png)
+
+### Settings
+
+| Setting | Allowed | At first |
+| --- | --- | --- |
+| Pages between videos | 1 to 500 | 5 |
+| Minutes between videos | 1 to 180 | 10 |
+| Video feed | YouTube Shorts or Instagram Reels | YouTube Shorts |
+
+The app remembers your settings, your last PDF and the page you were on.
+
+### Moving through the PDF
+
+One page shows at a time. Scroll past the end of a page to turn it, or use the **‹** and **›**
+buttons, the arrow keys, or the page box. **−** and **+** change the size.
+
+## The rules
+
+- A page counts after 5 seconds on screen, once per session.
+- When the timer ends and your pages are done, the next video starts by itself.
+- If pages are missing, the app asks. **Start video** plays it now. **Keep reading** plays it as
+  soon as you finish the pages.
+- A video plays once, for 90 seconds at most. Then the feed is covered and a new round starts.
+- Clicks, scrolling and keys do nothing on the feed. **End session** always works.
+- The timer stops while the window is minimised.
+
+![The question when time runs out before the pages are done](docs/images/question.png)
+
+## Privacy
+
+You sign in on the site's own page, and the app doesn't read or save your password. The site's
+sign-in cookies, your settings and the location of your PDFs stay on your computer. The app has no
+server and sends nothing to its makers.
+
+## Known limits
+
+- Neither site offers an official way to show your feed in another app, so this opens the real
+  website. If a site changes its layout, moving to the next video may stop working.
+- Playing videos has been tested with a stand-in feed, not yet with the real sites.
+- Google sometimes refuses to sign in inside apps. Try Shorts signed out.
+- Automatic scrolling may go against a site's rules. A spare account is safer.
+
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| "No video showed up" | Check your connection, press **Sign in**, then start again. |
+| The PDF won't open | It may be damaged or password-protected. Save a copy without the password. |
+| `spawn UNKNOWN` after `npm start` | Windows couldn't run Electron. Delete `node_modules\electron\dist` and `node_modules\electron\path.txt`, run `npm start` again and let it finish. If it still fails, Windows security may be blocking it. |
+
+## Run from the source code
+
+This also works on Mac and Linux, though only Linux and Windows are tested. You need
+[Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Tests the session rules and settings |
+| `npm run test:e2e` | Tests the real app window against a stand-in feed |
+| `npm run dist` | Builds an app for your computer into `dist/` |
+
+To publish a new version, change `version` in `package.json` and push a tag such as `v0.2.0`. GitHub
+then tests the app on Windows, builds both `.exe` files and adds them to Releases.
+
+### Where things are
+
+| File | Job |
+| --- | --- |
+| `src/session.js` | The rules: pages, timer, when a video starts |
+| `src/feed.js`, `src/feed-agent.js` | Finding, playing and stopping videos |
+| `src/feeds.js` | The addresses of the two sites |
+| `src/views.js` | The window and the cover over the feed |
+| `src/ui/` | What you see |
+
+The [design notes](docs/superpowers/specs/2026-12-28-read-to-scroll-design.md) explain why it works
+this way.
