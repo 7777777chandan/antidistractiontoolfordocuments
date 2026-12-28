@@ -43,12 +43,13 @@ test('landscape window split 1:3, and scrolling turns one page at a time', async
   assert.equal((await place()).page, '1', 'reaching the bottom does not turn the page');
   // One long flick, as a trackpad sends it. Sent from inside the page, so a slow
   // test machine cannot stretch it into several separate scrolls.
-  await a.reader.evaluate(async () => {
+  const flick = () => a.reader.evaluate(async () => {
     for (let i = 0; i < 12; i++) {
       document.getElementById('sheet').dispatchEvent(new WheelEvent('wheel', { deltaY: 200, bubbles: true, cancelable: true }));
       await new Promise((resolve) => setTimeout(resolve, 15));
     }
   });
+  await flick();
   await shown(2).catch(async (error) => { throw new Error(`${error.message}, but got ${JSON.stringify(await place())}`); });
   await sleep(300);
   now = await place();
@@ -66,4 +67,12 @@ test('landscape window split 1:3, and scrolling turns one page at a time', async
   assert.equal((await place()).top, 0);
   await a.reader.click('#prev');
   await shown(1);
+
+  // Zoomed out, the whole page fits, so every scroll is at an edge.
+  await a.reader.click('#smaller');
+  await a.reader.click('#smaller');
+  await until(async () => (await place()).bottom <= 0, 'the page to fit');
+  await flick();
+  await sleep(500);
+  assert.equal((await place()).page, '2', 'one flick turns one page, even when the page fits');
 });
