@@ -10,7 +10,7 @@
     "start": "electron .",
     "test": "node --test test/*.test.js",
     "test:e2e": "node --test --test-concurrency=3 --test-timeout=60000 test/*.e2e.js",
-    "dist": "electron-builder"
+    "dist": "electron-builder --publish never"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
