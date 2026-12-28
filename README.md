@@ -81,7 +81,7 @@ server and sends nothing to its makers.
 | --- | --- |
 | "No video showed up" | Check your connection, press **Sign in**, then start again. |
 | The PDF won't open | It may be damaged or password-protected. Save a copy without the password. |
-| `spawn UNKNOWN` after `npm start` | Windows couldn't run Electron. Delete `node_modules\electron\dist` and `node_modules\electron\path.txt`, run `npm start` again and let it finish. If it still fails, Windows security may be blocking it. |
+| `spawn UNKNOWN` after `npm start` | Windows couldn't run Electron. Delete `node_modules\electron`, run `npm install` again and let it finish. If it still fails, Windows security may be blocking it. |
 
 ## Run from the source code
 

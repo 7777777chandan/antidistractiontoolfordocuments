@@ -31,7 +31,10 @@ function writePdf(file, pageCount) {
 async function startApp({ query = '?mode=keys', profile = tempDir(), ...clock } = {}) {
   const site = await serveFeed();
   const config = { feedUrl: `${site.url}/${query}`, minuteMs: 2000, dwellMs: 300, searchMs: 4000, ...clock };
-  const app = await launch(path.join(__dirname, '..'), { profile, env: { READ_TO_SCROLL_TEST: JSON.stringify(config) } });
+  const app = await launch(path.join(__dirname, '..'), { profile, env: { READ_TO_SCROLL_TEST: JSON.stringify(config) } }).catch((error) => {
+    site.close(); // or the test run never ends
+    throw error;
+  });
   const find = (name) => until(() => app.windows().find((w) => w.url().endsWith(name)), name);
   const reader = await find('index.html');
   const shield = await find('shield.html');

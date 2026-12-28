@@ -6,6 +6,7 @@
   "main": "src/main.js",
   "private": true,
   "scripts": {
+    "postinstall": "install-electron",
     "start": "electron .",
     "test": "node --test test/*.test.js",
     "test:e2e": "node --test --test-concurrency=3 --test-timeout=60000 test/*.e2e.js",
